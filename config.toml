@@ -1,0 +1,45 @@
+# Every number here can be wrong. "ASSUMED" = nobody has verified it; check the app.
+
+[general]
+interval_seconds = 300
+transfer_delay_minutes = 30   # ASSUMED. Any card-purchase hold on Bybit makes it worse
+stale_after_seconds = 300
+sizes_usd = [30, 100, 300, 1000]
+
+[tax]
+rate = 0.312                  # 30% + 4% cess
+gst = 0.18
+tds = 0.01                    # locked cash, not counted as a cost
+
+[card]                        # route C purchase
+quote_usd = 30.0              # Bybit card quote: 30 USD bought 28.2 USDT
+quote_units = 28.2            # ASSUMED to scale to larger sizes
+markup = 0.02                 # third-party figure, GST added on top
+zero_markup = 0.0
+network_rate_diff = 0.0       # ASSUMED. Card network rate vs reference rate
+withdraw_units = 1.0          # third-party figure, about 1 USDT on cheap networks
+convert_to_usdc = 0.001       # ASSUMED. Only used for USDC venues
+
+[venues.coindcx]
+asset = "USDT"
+fee = 0.005
+inr_withdraw = 0
+withdraw_units = 1.0          # ASSUMED
+
+[venues.zebpay]
+asset = "USDT"
+fee = 0.0045
+inr_withdraw = 15
+withdraw_units = 1.0          # ASSUMED
+
+[venues.wazirx]
+asset = "USDT"
+fee = 0.002                   # ASSUMED. One third-party table says 0% for now
+inr_withdraw = 10             # third-party figure
+withdraw_units = 1.0          # ASSUMED
+
+[venues.coinbase]
+asset = "USDC"                # no USDT/INR market exists here
+fee = 0.006                   # ASSUMED. Real fee is shown at order
+inr_withdraw = 0              # ASSUMED
+withdraw_units = 1.0          # ASSUMED
