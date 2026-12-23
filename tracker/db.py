@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS fx(ts REAL, rate REAL, ref_date TEXT);
 CREATE TABLE IF NOT EXISTS errors(ts REAL, source TEXT, error TEXT);
 CREATE TABLE IF NOT EXISTS quotes(id INTEGER PRIMARY KEY, ts REAL, venue TEXT,
   side TEXT CHECK(side IN ('buy','sell')), price REAL, min_inr REAL, max_inr REAL, note TEXT);
+CREATE TABLE IF NOT EXISTS live(ts REAL, route TEXT, usd REAL, buyer TEXT, price REAL, net REAL);
 CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY, buy_date TEXT, sell_date TEXT,
   usd REAL, inr_charged REAL, usdt_received REAL, usdt_sold REAL, inr_received REAL,
   tds REAL, sell_venue TEXT, usd_inr REAL, note TEXT);

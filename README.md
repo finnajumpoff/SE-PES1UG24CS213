@@ -11,6 +11,7 @@ Python 3.11+, no dependencies.
     python -m tracker compare                      # real trades against the model
     python -m tracker export trades.csv
     python -m tracker report
+    python -m tracker live                         # C1 and D against P2P buyers right now
 
 | Route | Meaning | Sell price from |
 |---|---|---|
@@ -21,6 +22,7 @@ Python 3.11+, no dependencies.
 | D | exchange buy, P2P sale | hand-entered sell quote |
 
 ## Limitations
+- `live` sees only the 20 best-priced buyers per search, so lower-priced ones are missed. It runs once per call. Binance restricts bots, so check its terms before putting it in a loop.
 - `config.toml` marks unverified costs as ASSUMED. The report is only as good as those.
 - The Bybit card quote is one observation, assumed to hold at every size and time.
 - Coinbase has USDC/INR only, so that route assumes a USDT to USDC conversion.

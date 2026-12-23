@@ -6,6 +6,7 @@ from pathlib import Path
 
 from . import collector, db
 from .costs import break_even_price, min_usd, settle
+from .p2p import live
 from .report import render, summarise
 from .simulate import buy_card, simulate
 
@@ -56,6 +57,7 @@ def main():
     s.add_parser("compare")
     x = s.add_parser("export"); x.add_argument("file")
     s.add_parser("report")
+    s.add_parser("live", help="check C1 and D against Binance P2P buyers right now")
     x = s.add_parser("calc", help="route C what-if")
     x.add_argument("--usd", type=float, default=30); x.add_argument("--rate", type=float, required=True)
     x.add_argument("--price", type=float, required=True); x.add_argument("--fee", type=float, default=0)
@@ -82,6 +84,8 @@ def main():
         with open(a.file, "w", newline="") as fh:
             w = csv.writer(fh); w.writerow(["id", *TRADE])
             w.writerows(tuple(r) for r in con.execute(f"SELECT id,{','.join(TRADE)} FROM trades ORDER BY id"))
+    elif a.cmd == "live":
+        live(con, cfg)
     elif a.cmd == "report":
         print(render(summarise(simulate(con, cfg), interval)))
 

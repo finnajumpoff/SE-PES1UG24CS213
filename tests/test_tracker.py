@@ -86,6 +86,16 @@ class Simulation(unittest.TestCase):
         # 89*110=9790; paid 9053.1; tax 0.312*(9790-8900)=277.7
         self.assertAlmostEqual(r.net, 9790 - 9053.1 - 277.68, places=2)
 
+    def test_p2p_picks_a_buyer_that_takes_the_size(self):
+        from tracker.p2p import best
+        p2p = dict(min_orders=50, min_finish=0.95)
+        ads = [dict(price=105, min=240, max=9000, orders=900, finish=1.0),
+               dict(price=104, min=1, max=95, orders=3, finish=0.5),
+               dict(price=102, min=1, max=95, orders=90, finish=0.99)]
+        self.assertEqual(best(ads, 27.2, p2p, False)["price"], 104)
+        self.assertEqual(best(ads, 27.2, p2p, True)["price"], 102)
+        self.assertIsNone(best(ads, 100, p2p, True))
+
 
 if __name__ == "__main__":
     unittest.main()

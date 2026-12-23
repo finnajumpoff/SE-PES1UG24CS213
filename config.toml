@@ -20,6 +20,11 @@ network_rate_diff = 0.0       # ASSUMED. Card network rate vs reference rate
 withdraw_units = 1.0          # third-party figure, about 1 USDT on cheap networks
 convert_to_usdc = 0.001       # ASSUMED. Only used for USDC venues
 
+[p2p]
+methods = ["UPI", "IMPS", "BankIndia"]
+min_orders = 50               # ASSUMED cut-off for a "trusted" buyer, per month
+min_finish = 0.95             # ASSUMED. Neither one prevents a bank freeze
+
 [venues.coindcx]
 asset = "USDT"
 fee = 0.005
