@@ -54,12 +54,12 @@ def settle(cash_out, basis, units_bought, units_lost, gross_sale,
 
 
 def break_even_price(cash_out, units_bought, units_lost, fee, inr_withdraw,
-                     tax_rate, gst):
-    """Sell price at which the after-tax result is zero (basis = cash_out)."""
+                     tax_rate, gst, basis=None):
+    """Sell price at which the after-tax result is zero. Basis defaults to cash_out."""
     sold = units_bought - units_lost
     if sold <= 0:
         return None
-    basis = cash_out * sold / units_bought
+    basis = (cash_out if basis is None else basis) * sold / units_bought
     gross = ((cash_out + inr_withdraw - tax_rate * basis)
              / (1 - fee * (1 + gst) - tax_rate))
     return gross / sold

@@ -86,15 +86,26 @@ class Simulation(unittest.TestCase):
         # 89*110=9790; paid 9053.1; tax 0.312*(9790-8900)=277.7
         self.assertAlmostEqual(r.net, 9790 - 9053.1 - 277.68, places=2)
 
-    def test_p2p_picks_a_buyer_that_takes_the_size(self):
-        from tracker.p2p import best
-        p2p = dict(min_orders=50, min_finish=0.95)
-        ads = [dict(price=105, min=240, max=9000, orders=900, finish=1.0),
-               dict(price=104, min=1, max=95, orders=3, finish=0.5),
-               dict(price=102, min=1, max=95, orders=90, finish=0.99)]
-        self.assertEqual(best(ads, 27.2, p2p, False)["price"], 104)
-        self.assertEqual(best(ads, 27.2, p2p, True)["price"], 102)
-        self.assertIsNone(best(ads, 100, p2p, True))
+    def test_p2p_only_uses_buyers_that_take_the_size(self):
+        from tracker.p2p import usable
+        p2p = dict(min_orders=100, min_finish=0.95, top_n=2)
+        ad = lambda p, lo, hi, n, f: dict(price=p, min=lo, max=hi, orders=n, finish=f)
+        ads = [ad(105, 240, 9000, 900, 1.0), ad(104, 1, 95, 3, 0.5), ad(103, 1, 95, 99, 1.0),
+               ad(102, 1, 95, 100, 0.95)]
+        prices = lambda *a: [x["price"] for x in usable(ads, *a)]
+        self.assertEqual(prices(27.2, p2p, False), [104, 103])
+        self.assertEqual(prices(27.2, p2p, True), [102])
+        self.assertEqual(prices(100, p2p, True), [])
+
+    def test_route_d_10000_rupees(self):
+        """Rs 10,000 in, buy at 98.33, 1 USDT lost, sell at 104.8: about +290."""
+        basis = 10000 / 1.0059
+        u = basis / 98.33
+        r = settle(10000, basis, u, 1, (u - 1) * 104.8, 0, 0, tds=0.01, **T)
+        self.assertAlmostEqual(r.net, 290, delta=3)
+        p = break_even_price(10000, u, 1, 0, 0, basis=basis, **T)
+        self.assertAlmostEqual(p, 100.6, delta=0.1)
+        self.assertAlmostEqual(settle(10000, basis, u, 1, (u - 1) * p, 0, 0, tds=0.01, **T).net, 0, places=6)
 
 
 if __name__ == "__main__":

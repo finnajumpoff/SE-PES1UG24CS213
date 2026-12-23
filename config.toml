@@ -21,8 +21,10 @@ withdraw_units = 1.0          # third-party figure, about 1 USDT on cheap networ
 convert_to_usdc = 0.001       # ASSUMED. Only used for USDC venues
 
 [p2p]
-methods = ["UPI", "IMPS", "BankIndia"]
-min_orders = 50               # ASSUMED cut-off for a "trusted" buyer, per month
+amounts_inr = [3000, 10000, 30000]   # route D, trading fee included
+methods = ["UPI", "IMPS", "BankIndia", "Paytm", "GPay", "PhonePe"]
+top_n = 5
+min_orders = 100              # ASSUMED cut-off for a "trusted" buyer, per month
 min_finish = 0.95             # ASSUMED. Neither one prevents a bank freeze
 
 [venues.coindcx]

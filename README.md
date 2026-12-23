@@ -11,7 +11,7 @@ Python 3.11+, no dependencies.
     python -m tracker compare                      # real trades against the model
     python -m tracker export trades.csv
     python -m tracker report
-    python -m tracker live                         # C1 and D against P2P buyers right now
+    python -m tracker live                         # D (main route) and C1 against P2P buyers right now
 
 | Route | Meaning | Sell price from |
 |---|---|---|
