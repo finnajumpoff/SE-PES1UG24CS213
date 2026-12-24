@@ -17,7 +17,7 @@ quote_units = 28.2            # ASSUMED to scale to larger sizes
 markup = 0.02                 # third-party figure, GST added on top
 zero_markup = 0.0
 network_rate_diff = 0.0       # ASSUMED. Card network rate vs reference rate
-withdraw_units = 1.0          # third-party figure, about 1 USDT on cheap networks
+withdraw_units = 0.15         # UNVERIFIED BEP20 fee (minimum 10 USDT). TRC20 is listed at 1.3
 convert_to_usdc = 0.001       # ASSUMED. Only used for USDC venues
 
 [p2p]
